@@ -1,1 +1,67 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS Launcher 17 Pro</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;height:100vh;color:white;
+ font-family:Arial;
+ background:linear-gradient(160deg,#17243d,#090b18,#26334b);
+ overflow:hidden;
+}
+.status{display:flex;justify-content:space-between;padding:18px 25px}
+.island{
+ margin:5px auto;background:#000;border-radius:40px;
+ width:125px;height:38px;transition:.3s;
+ cursor:pointer;
+}
+.island.open{width:90%;height:130px;padding:18px}
+.clock{text-align:center;margin-top:65px;font-size:65px}
+.date{text-align:center;font-size:18px}
+.apps{
+ position:absolute;bottom:125px;width:100%;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:25px 12px;padding:20px;text-align:center;
+}
+.app{font-size:38px}
+.app small{display:block;font-size:12px;margin-top:7px}
+.dock{
+ position:absolute;bottom:20px;left:5%;width:90%;
+ background:#ffffff30;backdrop-filter:blur(20px);
+ border-radius:30px;padding:15px;
+ display:flex;justify-content:space-around;
+ font-size:35px;
+}
+</style>
+</head>
+<body>
+<div class="status"><span>6:57</span><span>5G ▰</span></div>
+<div class="island" onclick="this.classList.toggle('open')"></div>
+<div class="clock" id="clock">09:41</div>
+<div class="date">Wednesday • December</div>
+<div class="apps">
+<div class="app">📞<small>Phone</small></div>
+<div class="app">💬<small>Messages</small></div>
+<div class="app">📷<small>Camera</small></div>
+<div class="app">🖼️<small>Photos</small></div>
+<div class="app">🎵<small>Music</small></div>
+<div class="app">⚙️<small>Settings</small></div>
+<div class="app">🌤️<small>Weather</small></div>
+<div class="app">🗓️<small>Calendar</small></div>
+</div>
+<div class="dock">📞　🌐　📷　🎵</div>
+<script>
+function updateClock(){
+ const d=new Date();
+ document.getElementById("clock").textContent=
+ d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
+
