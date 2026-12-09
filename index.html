@@ -9,6 +9,15 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080b16;color:white;font-family:Arial,sans-serif}
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Launcher ready!"))
+      .catch(err => console.log("Error:", err));
+  });
+}
+</script> 
 .phone{max-width:440px;min-height:100vh;margin:auto;padding:15px;position:relative;overflow:hidden;background:linear-gradient(145deg,#102a55,#563276,#111827);background-size:cover;background-position:center;transition:.4s}
 .status{display:flex;justify-content:space-between;padding:8px;font-size:13px}
 .island{width:125px;height:36px;margin:5px auto 18px;background:#000;border-radius:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;overflow:hidden}
