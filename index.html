@@ -3,219 +3,169 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>iOS Launcher 17 Pro</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- height:100vh;
- overflow:hidden;
- color:white;
- font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 20% 20%,#496b91,transparent 45%),
- radial-gradient(ellipse at 85% 75%,#684b83,transparent 45%),
- linear-gradient(145deg,#111c36,#080b16);
+ margin:0;min-height:100vh;color:white;
+ font-family:Arial;
+ background:linear-gradient(145deg,#10284d,#10101d,#40305c);
 }
-.status{
- display:flex;justify-content:space-between;
- padding:15px 23px;font-size:14px;
-}
+.status{display:flex;justify-content:space-between;padding:15px 22px}
 .island{
- width:125px;height:38px;background:#000;
- border:1px solid #252525;border-radius:30px;
- margin:5px auto;display:flex;
- align-items:center;justify-content:center;
- cursor:pointer;transition:.35s;
- box-shadow:0 4px 18px #0008;
+ width:125px;height:38px;background:black;
+ border-radius:30px;margin:auto;
+ display:flex;align-items:center;justify-content:center;
+ cursor:pointer;transition:.3s;
 }
-.island.open{
- width:90%;height:145px;
- border-radius:28px;
- padding:18px;justify-content:space-between;
-}
-.island-content{display:none;width:100%}
-.island.open .island-content{
- display:flex;align-items:center;
- justify-content:space-between;
-}
-.dot{
- width:9px;height:9px;border-radius:50%;
- background:#40d9ff;
-}
-.clock{
- text-align:center;margin-top:48px;
- font-size:68px;font-weight:300;
- letter-spacing:-3px;
-}
-.date{text-align:center;font-size:16px;color:#ddd}
+.island.open{width:90%;height:100px}
+#islandText{display:none}
+.island.open #islandText{display:block}
+.clock{text-align:center;font-size:65px;margin-top:35px}
+.date{text-align:center;color:#ddd}
 .apps{
- position:absolute;bottom:145px;
- width:100%;padding:20px 25px;
  display:grid;grid-template-columns:repeat(4,1fr);
- gap:27px 10px;
+ gap:25px 10px;padding:30px 15px;
 }
-.app{text-align:center;cursor:pointer}
+.app{text-align:center;font-size:30px}
+.app span{display:block;font-size:12px;margin-top:8px}
 .icon{
- width:58px;height:58px;border-radius:17px;
- margin:auto;display:flex;align-items:center;
- justify-content:center;font-size:30px;
- background:#ffffff24;
- border:1px solid #ffffff25;
- backdrop-filter:blur(15px);
- box-shadow:0 5px 15px #0003;
+ width:60px;height:60px;border-radius:18px;
+ background:#ffffff25;border:1px solid #ffffff30;
+ display:flex;align-items:center;justify-content:center;
+ margin:auto;
 }
-.app small{display:block;margin-top:8px;font-size:12px}
 .dock{
- position:absolute;bottom:22px;left:5%;
- width:90%;height:78px;
- border-radius:27px;
- background:#ffffff25;
- border:1px solid #ffffff30;
- backdrop-filter:blur(25px);
- display:flex;align-items:center;
- justify-content:space-evenly;font-size:30px;
+ margin:10px 5%;padding:18px;
+ display:flex;justify-content:space-around;
+ background:#ffffff30;border-radius:25px;font-size:30px;
 }
-.panel{
- display:none;position:absolute;
- inset:0;background:#0009;
- backdrop-filter:blur(12px);
- align-items:center;justify-content:center;
+.card{
+ margin:20px;padding:20px;
+ background:#ffffff18;border:1px solid #ffffff30;
+ border-radius:25px;
 }
-.panel.show{display:flex}
-.settings{
- width:88%;padding:25px;
- border-radius:28px;
- background:#20283beF;
- border:1px solid #ffffff35;
-}
-.settings h2{margin-top:0}
 button{
- padding:12px 17px;border:0;
- border-radius:15px;background:#448aff;
- color:white;font-weight:bold;
- margin:5px;cursor:pointer;
+ border:0;border-radius:15px;padding:13px;
+ background:#3287ff;color:white;margin:5px;
 }
-input{margin:12px 0;width:100%}
-.close{float:right;background:#555}
+input{width:100%;margin:10px 0}
+.call{
+ display:none;position:fixed;inset:0;
+ background:linear-gradient(160deg,#182d52,#080c19);
+ text-align:center;padding:50px 20px;
+}
+.call.show{display:block}
+.callPhoto{font-size:85px;margin-top:60px}
+.callName{font-size:30px;margin:20px}
+.callButtons{
+ display:flex;justify-content:space-around;
+ margin-top:100px;
+}
+.callButtons button{
+ border-radius:50%;width:70px;height:70px;font-size:25px;
+}
 </style>
 </head>
-
 <body>
 
 <div class="status">
- <span id="statusTime">9:41</span>
- <span>● 5G ▰</span>
+ <span id="time">09:41</span><span>5G ▰</span>
 </div>
 
-<div class="island" id="island" onclick="toggleIsland()">
- <div class="dot"></div>
- <div class="island-content">
-  <div>
-   <b>Dynamic Island</b>
-   <p style="font-size:12px;margin:8px 0">Welcome to iOS 17 Pro</p>
-  </div>
-  <span style="font-size:28px">🎵</span>
- </div>
+<div class="island" onclick="this.classList.toggle('open')">
+ <span id="islandText">🎵 Music • Playing</span>
+ <span id="islandDot">●</span>
 </div>
 
 <div class="clock" id="clock">09:41</div>
-<div class="date" id="date">Wednesday, December 9</div>
+<div class="date" id="date"></div>
 
 <div class="apps">
- <div class="app" onclick="alert('Phone App')">
-  <div class="icon">📞</div><small>Phone</small>
- </div>
- <div class="app" onclick="alert('Messages App')">
-  <div class="icon">💬</div><small>Messages</small>
- </div>
- <div class="app" onclick="alert('Camera App')">
-  <div class="icon">📷</div><small>Camera</small>
- </div>
- <div class="app" onclick="alert('Photos App')">
-  <div class="icon">🌄</div><small>Photos</small>
- </div>
- <div class="app" onclick="alert('Music App')">
-  <div class="icon">🎵</div><small>Music</small>
- </div>
- <div class="app" onclick="openSettings()">
-  <div class="icon">⚙️</div><small>Settings</small>
- </div>
- <div class="app" onclick="alert('Weather Demo')">
-  <div class="icon">🌤️</div><small>Weather</small>
- </div>
- <div class="app" onclick="alert('Calendar Demo')">
-  <div class="icon">📅</div><small>Calendar</small>
- </div>
+ <div class="app"><div class="icon">📞</div><span>Phone</span></div>
+ <div class="app"><div class="icon">💬</div><span>Messages</span></div>
+ <div class="app"><div class="icon">📷</div><span>Camera</span></div>
+ <div class="app"><div class="icon">🖼️</div><span>Photos</span></div>
+ <div class="app"><div class="icon">🎵</div><span>Music</span></div>
+ <div class="app"><div class="icon">⚙️</div><span>Settings</span></div>
+ <div class="app"><div class="icon">🌤️</div><span>Weather</span></div>
+ <div class="app"><div class="icon">📅</div><span>Calendar</span></div>
 </div>
 
 <div class="dock">
- <span>📞</span><span>🌐</span>
- <span>💬</span><span>📷</span>
+ 📞　🌐　💬　📷
 </div>
 
-<div class="panel" id="panel">
- <div class="settings">
-  <button class="close" onclick="closeSettings()">✕</button>
-  <h2>⚙️ Customize Launcher</h2>
-  <p>Dynamic Island Size</p>
-  <input type="range" min="100" max="190" value="125"
-   oninput="changeIsland(this.value)">
-  <p>Island Colour</p>
-  <input type="color" value="#40d9ff"
-   oninput="changeColor(this.value)">
-  <p>Wallpaper Colour</p>
-  <button onclick="changeWallpaper(1)">Blue</button>
-  <button onclick="changeWallpaper(2)">Purple</button>
-  <button onclick="changeWallpaper(3)">Green</button>
-  <p style="font-size:12px;color:#aaa">
-   Customize your launcher experience.
-  </p>
+<div class="card">
+ <h2>🎨 Calling Theme Studio</h2>
+ <p>Customize your calling screen</p>
+
+ <label>Background Colour</label>
+ <input type="color" id="bg" value="#182d52"
+ onchange="changeBG(this.value)">
+
+ <label>Button Colour</label>
+ <input type="color" id="btn" value="#3287ff"
+ onchange="changeButton(this.value)">
+
+ <label>Text Colour</label>
+ <input type="color" id="txt" value="#ffffff"
+ onchange="changeText(this.value)">
+
+ <label>Call Screen Name</label>
+ <input id="name" value="Incoming Call"
+ style="padding:12px;border-radius:12px;width:100%">
+
+ <button onclick="previewCall()">Preview Calling Theme</button>
+</div>
+
+<div class="call" id="call">
+ <div style="text-align:right">
+  <button onclick="closeCall()">✕ Close</button>
  </div>
+ <div class="callPhoto">👤</div>
+ <div class="callName" id="callName">Incoming Call</div>
+ <p>Incoming Call • Demo</p>
+ <div class="callButtons">
+  <button style="background:#e84343" onclick="closeCall()">✕</button>
+  <button style="background:#20b75b" onclick="answerDemo()">📞</button>
+ </div>
+ <p id="callStatus">Preview only</p>
 </div>
 
 <script>
-function updateClock(){
- const d=new Date();
- let t=d.toLocaleTimeString([],{
-  hour:'2-digit',minute:'2-digit'
- });
+function clockUpdate(){
+ let d=new Date();
+ let t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  document.getElementById('clock').textContent=t;
- document.getElementById('statusTime').textContent=t;
+ document.getElementById('time').textContent=t;
  document.getElementById('date').textContent=
- d.toLocaleDateString('en-US',{
-  weekday:'long',month:'long',day:'numeric'
- });
+ d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 }
-updateClock();
-setInterval(updateClock,1000);
+clockUpdate();
+setInterval(clockUpdate,1000);
 
-function toggleIsland(){
- document.getElementById('island')
- .classList.toggle('open');
+function changeBG(c){
+ document.getElementById('call').style.background=c;
 }
-
-function openSettings(){
- document.getElementById('panel').classList.add('show');
+function changeButton(c){
+ document.querySelectorAll('.callButtons button')
+ .forEach(b=>b.style.background=c);
 }
-function closeSettings(){
- document.getElementById('panel').classList.remove('show');
+function changeText(c){
+ document.getElementById('call').style.color=c;
 }
-function changeIsland(v){
- document.getElementById('island').style.width=v+'px';
+function previewCall(){
+ document.getElementById('callName').textContent=
+ document.getElementById('name').value || 'Incoming Call';
+ document.getElementById('call').classList.add('show');
 }
-function changeColor(c){
- document.querySelector('.dot').style.background=c;
+function closeCall(){
+ document.getElementById('call').classList.remove('show');
 }
-function changeWallpaper(n){
- const backgrounds={
-  1:'linear-gradient(145deg,#102b55,#080b16)',
-  2:'linear-gradient(145deg,#532d79,#111126)',
-  3:'linear-gradient(145deg,#164e42,#071b22)'
- };
- document.body.style.background=backgrounds[n];
+function answerDemo(){
+ document.getElementById('callStatus').textContent='Demo Answered';
 }
 </script>
 </body>
