@@ -4,50 +4,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d1c">
-<title>iOS Launcher 17 Pro</title>
+<meta name="theme-color" content="#10172b">
+<title>iOS Launcher 17 Pro V3</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080b16;color:white;font-family:Arial,sans-serif}
-.phone{max-width:440px;min-height:100vh;margin:auto;padding:15px;position:relative;overflow:hidden;background:linear-gradient(145deg,#102a55,#563276,#111827);background-size:cover;background-position:center}
+.phone{max-width:440px;min-height:100vh;margin:auto;padding:15px;position:relative;overflow:hidden;background:linear-gradient(145deg,#102a55,#563276,#111827);background-size:cover;background-position:center;transition:.4s}
 .status{display:flex;justify-content:space-between;padding:8px;font-size:13px}
 .island{width:125px;height:36px;margin:5px auto 18px;background:#000;border-radius:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;overflow:hidden}
-.island.expanded{width:95%;height:115px;border-radius:25px;padding:15px}
+.island.expanded{width:95%;height:110px;border-radius:25px;padding:15px}
 #islandText{text-align:center;font-size:12px}
-.clock{text-align:center;font-size:55px;font-weight:300;margin-top:25px}
-.date{text-align:center;margin:5px 0 22px;font-size:14px}
+.clock{text-align:center;font-size:54px;font-weight:300;margin-top:20px}
+.date{text-align:center;margin:5px 0 20px;font-size:14px}
 .widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.widget{padding:15px;border-radius:22px;background:#ffffff20;border:1px solid #ffffff30;backdrop-filter:blur(18px);min-height:100px}
-.widget strong{display:block;font-size:24px;margin:8px 0}
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;margin-top:32px;text-align:center}
-.app{font-size:12px;cursor:pointer}
-.app-icon{width:61px;height:61px;margin:0 auto 7px;border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(145deg,#ffffff45,#ffffff12);border:1px solid #ffffff35;box-shadow:0 7px 18px #0004}
-.dock{display:flex;justify-content:space-around;margin-top:35px;padding:14px;background:#ffffff30;border:1px solid #ffffff35;border-radius:25px;backdrop-filter:blur(20px)}
-.dock span{font-size:29px;cursor:pointer}
+.widget{padding:15px;border-radius:20px;background:#ffffff20;border:1px solid #ffffff30;backdrop-filter:blur(15px);min-height:95px}
+.widget strong{display:block;font-size:23px;margin:8px 0}
+.search{width:100%;padding:14px 17px;margin-top:22px;border:1px solid #ffffff40;border-radius:18px;background:#ffffff25;color:white;outline:none;font-size:15px}
+.search::placeholder{color:#ddd}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;margin-top:25px;text-align:center}
+.app{font-size:12px;cursor:pointer;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.app-icon{width:60px;height:60px;margin:0 auto 7px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:29px;background:linear-gradient(145deg,#ffffff45,#ffffff12);border:1px solid #ffffff35;box-shadow:0 7px 18px #0004}
+.dock{display:flex;justify-content:space-around;margin-top:30px;padding:14px;background:#ffffff30;border:1px solid #ffffff35;border-radius:25px;backdrop-filter:blur(20px)}
+.dock span{font-size:28px;cursor:pointer}
 .panel{display:none;position:absolute;inset:0;z-index:5;background:#0b1225f7;padding:22px 18px 35px;overflow-y:auto}
-.panel h2{margin:28px 0 15px;font-size:25px}
+.panel h2{margin:28px 0 15px;font-size:24px}
 .close{float:right;width:38px;height:38px;border:0;border-radius:50%;background:#ffffff25;color:white;font-size:18px}
-.card{padding:16px;background:#ffffff16;border:1px solid #ffffff25;border-radius:19px;margin:12px 0}
+.card{padding:16px;background:#ffffff16;border:1px solid #ffffff25;border-radius:18px;margin:12px 0}
 button{cursor:pointer;border:0;border-radius:12px;padding:12px 15px;margin:5px 3px;background:#3987ff;color:white;font-weight:bold}
 .secondary{background:#ffffff22}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{padding:20px 8px;text-align:center;background:#ffffff18;border:1px solid #ffffff25;border-radius:18px;cursor:pointer}
-.tile span{display:block;font-size:28px;margin-bottom:8px}
-input[type=text],input[type=color],select{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff30;background:#202d49;color:white;margin:8px 0 15px}
-input[type=range]{width:100%;accent-color:#3987ff}
+.tile{padding:19px 8px;text-align:center;background:#ffffff18;border:1px solid #ffffff25;border-radius:18px;cursor:pointer}
+.tile span{display:block;font-size:27px;margin-bottom:7px}
+input[type=text],input[type=color]{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff30;background:#202d49;color:white;margin:8px 0 15px}
 label{font-size:13px;color:#cbd5e1}
-.wallpapers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.wall{height:105px;border-radius:17px;border:2px solid #ffffff55;cursor:pointer}
-.preview{padding:25px 12px;border-radius:22px;text-align:center;background:#243c65}
-.call-actions{display:flex;justify-content:center;gap:28px;margin-top:20px}
-.call-actions button{width:62px;height:62px;border-radius:50%;font-size:24px}
-.lock{display:none;position:absolute;inset:0;z-index:10;text-align:center;padding:90px 20px;background:linear-gradient(145deg,#123d7b,#703d92,#10172b)}
-.lock .clock{font-size:75px}
-.lock button{margin-top:50px;background:#ffffff30}
 .icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .icon-choice{background:#ffffff20;border-radius:15px;padding:13px 3px;text-align:center;font-size:25px;cursor:pointer}
 .icon-choice small{display:block;font-size:10px;margin-top:5px}
+.wallpapers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wall{height:100px;border-radius:16px;border:2px solid #ffffff50;cursor:pointer}
 .toast{display:none;position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#25324b;padding:12px 20px;border-radius:20px;z-index:30}
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:#cbd5e1}
 </style>
 </head>
 <body>
@@ -55,22 +52,24 @@ label{font-size:13px;color:#cbd5e1}
  <div class="status"><span id="statusTime">9:41</span><span>●●● Wi-Fi 🔋</span></div>
  <div class="island" id="island" onclick="toggleIsland()"><div id="islandText">● Dynamic Island</div></div>
  <div class="clock" id="clock">09:41</div>
- <div class="date" id="date">Wednesday, December 9</div>
+ <div class="date" id="date"></div>
 
  <div class="widgets">
-  <div class="widget"><small>WEATHER</small><strong>☀️ 28°</strong><small>Sunny weather demo</small></div>
-  <div class="widget"><small>BATTERY</small><strong>🔋 92%</strong><small>Sample battery display</small></div>
+  <div class="widget"><small>WEATHER</small><strong>☀️ 28°</strong><small>Weather demo</small></div>
+  <div class="widget"><small>BATTERY</small><strong>🔋 92%</strong><small>Sample display</small></div>
  </div>
 
+ <input class="search" id="search" type="text" placeholder="🔍 Search your apps..." oninput="searchApps()">
+
  <div class="apps" id="apps">
-  <div class="app" onclick="openPanel('settings')"><div class="app-icon">⚙️</div>Settings</div>
-  <div class="app" onclick="openPanel('control')"><div class="app-icon">🎛️</div>Control</div>
-  <div class="app" onclick="openPanel('wallpapers')"><div class="app-icon">🎨</div>Wallpaper</div>
-  <div class="app" onclick="openPanel('calling')"><div class="app-icon">📞</div>Calling</div>
-  <div class="app" onclick="openPanel('music')"><div class="app-icon">🎵</div>Music</div>
-  <div class="app" onclick="openPanel('icons')"><div class="app-icon">🧩</div>Icons</div>
-  <div class="app" onclick="openPanel('widgetsPanel')"><div class="app-icon">📱</div>Widgets</div>
-  <div class="app" onclick="openPanel('store')"><div class="app-icon">🛍️</div>Store</div>
+  <div class="app" data-name="Settings" onclick="openPanel('settings')"><div class="app-icon">⚙️</div><span>Settings</span></div>
+  <div class="app" data-name="Control Center" onclick="openPanel('control')"><div class="app-icon">🎛️</div><span>Control</span></div>
+  <div class="app" data-name="Wallpaper" onclick="openPanel('wallpapers')"><div class="app-icon">🎨</div><span>Wallpaper</span></div>
+  <div class="app" data-name="Calling" onclick="openPanel('calling')"><div class="app-icon">📞</div><span>Calling</span></div>
+  <div class="app" data-name="Music" onclick="openPanel('music')"><div class="app-icon">🎵</div><span>Music</span></div>
+  <div class="app" data-name="Icons" onclick="openPanel('icons')"><div class="app-icon">🧩</div><span>Icons</span></div>
+  <div class="app" data-name="Widgets" onclick="openPanel('widgets')"><div class="app-icon">📱</div><span>Widgets</span></div>
+  <div class="app" data-name="Themes" onclick="openPanel('themes')"><div class="app-icon">🛍️</div><span>Themes</span></div>
  </div>
 
  <div class="dock">
@@ -85,24 +84,20 @@ label{font-size:13px;color:#cbd5e1}
   <h2>⚙️ Pro Settings</h2>
   <div class="card">
    <h3>Appearance</h3>
-   <button onclick="setMode('dark')">Dark Mode</button>
-   <button onclick="setMode('blue')">Blue Mode</button>
-   <button onclick="setMode('purple')">Purple Mode</button>
+   <button onclick="setTheme('#101827','#334155')">Dark</button>
+   <button onclick="setTheme('#092b59','#3684c9')">Ocean</button>
+   <button onclick="setTheme('#542d83','#b34c9a')">Purple</button>
+   <button onclick="saveTheme()">💾 Save Theme</button>
+   <button class="secondary" onclick="loadTheme()">Load Saved Theme</button>
   </div>
   <div class="card">
-   <h3>Personalization</h3>
+   <h3>Customization</h3>
+   <button onclick="openPanel('icons')">Change App Icons</button>
    <button onclick="openPanel('wallpapers')">Wallpaper Studio</button>
-   <button onclick="openPanel('icons')">Icon Customizer</button>
-   <button onclick="openPanel('control')">Control Center</button>
+   <button onclick="openPanel('names')">Edit App Names</button>
   </div>
   <div class="card">
-   <h3>Lock Screen</h3>
-   <button onclick="lockScreen()">Preview Lock Screen</button>
-  </div>
-  <div class="card">
-   <h3>About</h3>
-   <p>iOS Launcher 17 Pro · Advanced Edition</p>
-   <p>Browser-based launcher concept.</p>
+   <button onclick="toast('iOS Launcher 17 Pro V3')">About Launcher</button>
   </div>
  </div>
 
@@ -110,122 +105,118 @@ label{font-size:13px;color:#cbd5e1}
   <button class="close" onclick="closePanels()">✕</button>
   <h2>🎛️ Control Center</h2>
   <div class="grid">
-   <div class="tile" onclick="toggleTile(this)"> <span>📶</span>Wi-Fi</div>
+   <div class="tile" onclick="toggleTile(this)"><span>📶</span>Wi-Fi</div>
    <div class="tile" onclick="toggleTile(this)"><span>🔵</span>Bluetooth</div>
    <div class="tile" onclick="toggleTile(this)"><span>✈️</span>Airplane</div>
    <div class="tile" onclick="toggleTile(this)"><span>🌙</span>Focus</div>
    <div class="tile" onclick="toggleTile(this)"><span>🔦</span>Flashlight</div>
    <div class="tile" onclick="toggleTile(this)"><span>🔒</span>Rotation</div>
   </div>
+  <p>Visual demo controls only; they do not change phone settings.</p>
   <div class="card"><label>Brightness</label><input type="range" min="20" max="100" value="80" oninput="brightness(this.value)"></div>
   <div class="card"><label>Volume</label><input type="range" min="0" max="100" value="60"></div>
-  <p>These are visual demo controls, not actual phone system switches.</p>
  </div>
 
  <div class="panel" id="wallpapers">
   <button class="close" onclick="closePanels()">✕</button>
   <h2>🎨 Wallpaper Studio</h2>
-  <p>Choose your favourite background.</p>
   <div class="wallpapers">
-   <div class="wall" style="background:linear-gradient(135deg,#092b59,#3684c9)" onclick="wall('#092b59','#3684c9')"></div>
-   <div class="wall" style="background:linear-gradient(135deg,#542d83,#b34c9a)" onclick="wall('#542d83','#b34c9a')"></div>
-   <div class="wall" style="background:linear-gradient(135deg,#101827,#334155)" onclick="wall('#101827','#334155')"></div>
-   <div class="wall" style="background:linear-gradient(135deg,#6b2348,#d45c75)" onclick="wall('#6b2348','#d45c75')"></div>
-   <div class="wall" style="background:linear-gradient(135deg,#124e42,#38a879)" onclick="wall('#124e42','#38a879')"></div>
-   <div class="wall" style="background:linear-gradient(135deg,#42256d,#161d55)" onclick="wall('#42256d','#161d55')"></div>
+   <div class="wall" style="background:linear-gradient(135deg,#092b59,#3684c9)" onclick="setTheme('#092b59','#3684c9')"></div>
+   <div class="wall" style="background:linear-gradient(135deg,#542d83,#b34c9a)" onclick="setTheme('#542d83','#b34c9a')"></div>
+   <div class="wall" style="background:linear-gradient(135deg,#101827,#334155)" onclick="setTheme('#101827','#334155')"></div>
+   <div class="wall" style="background:linear-gradient(135deg,#6b2348,#d45c75)" onclick="setTheme('#6b2348','#d45c75')"></div>
+   <div class="wall" style="background:linear-gradient(135deg,#124e42,#38a879)" onclick="setTheme('#124e42','#38a879')"></div>
+   <div class="wall" style="background:linear-gradient(135deg,#42256d,#161d55)" onclick="setTheme('#42256d','#161d55')"></div>
   </div>
   <div class="card">
-   <label>Custom Wallpaper Colour</label>
-   <input type="color" id="customWall" value="#263c70">
-   <button onclick="customWallpaper()">Apply Colour</button>
+   <label>Custom Colour</label>
+   <input type="color" id="customColor" value="#263c70">
+   <button onclick="customTheme()">Apply Colour</button>
   </div>
- </div>
-
- <div class="panel" id="calling">
-  <button class="close" onclick="closePanels()">✕</button>
-  <h2>📞 Calling Theme Studio</h2>
-  <div class="preview" id="callPreview">
-   <h2 id="callTitlePreview">Incoming Call</h2>
-   <h3 id="callerPreview">Unknown Caller</h3>
-   <p>Mobile · Demo Screen</p>
-   <div class="call-actions">
-    <button style="background:#20ad67" onclick="toast('Answer demo')">📞</button>
-    <button style="background:#e34b55" onclick="toast('Decline demo')">✕</button>
-   </div>
-  </div>
-  <div class="card">
-   <label>Caller Name</label>
-   <input type="text" placeholder="Enter caller name" oninput="document.getElementById('callerPreview').innerText=this.value||'Unknown Caller'">
-   <label>Screen Title</label>
-   <input type="text" value="Incoming Call" oninput="document.getElementById('callTitlePreview').innerText=this.value">
-   <label>Background Colour</label>
-   <input type="color" id="callBg" value="#243c65" onchange="callStyle()">
-   <label>Text Colour</label>
-   <input type="color" id="callText" value="#ffffff" onchange="callStyle()">
-  </div>
-  <p>This customizes the demo screen only, not real incoming phone calls.</p>
- </div>
-
- <div class="panel" id="music">
-  <button class="close" onclick="closePanels()">✕</button>
-  <h2>🎵 Music Player</h2>
-  <div class="preview">
-   <div style="font-size:85px">🎧</div>
-   <h2>My Music</h2>
-   <p>Music Player Demo</p>
-   <button onclick="musicStatus('Playing ▶️')">▶ Play</button>
-   <button onclick="musicStatus('Paused ⏸️')">⏸ Pause</button>
-   <h3 id="musicStatus">Ready</h3>
-  </div>
-  <p>This is a visual player demo. It does not play audio.</p>
  </div>
 
  <div class="panel" id="icons">
   <button class="close" onclick="closePanels()">✕</button>
   <h2>🧩 Icon Customizer</h2>
-  <p>Select an icon to change the first home-screen app icon.</p>
+  <p>Choose an icon for the first app.</p>
   <div class="icon-grid">
    <div class="icon-choice" onclick="changeIcon('📸')">📸<small>Camera</small></div>
-   <div class="icon-choice" onclick="changeIcon('🌈')">🌈<small>Rainbow</small></div>
    <div class="icon-choice" onclick="changeIcon('💎')">💎<small>Diamond</small></div>
    <div class="icon-choice" onclick="changeIcon('🚀')">🚀<small>Rocket</small></div>
    <div class="icon-choice" onclick="changeIcon('🎮')">🎮<small>Game</small></div>
    <div class="icon-choice" onclick="changeIcon('🌟')">🌟<small>Star</small></div>
    <div class="icon-choice" onclick="changeIcon('🔥')">🔥<small>Fire</small></div>
    <div class="icon-choice" onclick="changeIcon('🦋')">🦋<small>Butterfly</small></div>
+   <div class="icon-choice" onclick="changeIcon('🌈')">🌈<small>Rainbow</small></div>
   </div>
-  <div class="card"><button onclick="changeIcon('⚙️')">Reset Icon</button></div>
  </div>
 
- <div class="panel" id="widgetsPanel">
+ <div class="panel" id="names">
+  <button class="close" onclick="closePanels()">✕</button>
+  <h2>✏️ App Name Editor</h2>
+  <div class="card">
+   <label>First App Name</label>
+   <input type="text" id="nameInput" placeholder="Enter a new app name">
+   <button onclick="renameFirstApp()">Save App Name</button>
+  </div>
+  <p>Changes the display name of the first home-screen icon.</p>
+ </div>
+
+ <div class="panel" id="calling">
+  <button class="close" onclick="closePanels()">✕</button>
+  <h2>📞 Calling Theme Studio</h2>
+  <div class="preview" id="callPreview">
+   <h2 id="callTitle">Incoming Call</h2>
+   <h3 id="callerName">Unknown Caller</h3>
+   <p>Mobile · Demo Screen</p>
+   <div style="display:flex;justify-content:center;gap:25px;margin-top:20px">
+    <button style="background:#20ad67;border-radius:50%;font-size:22px" onclick="toast('Answer demo')">📞</button>
+    <button style="background:#e34b55;border-radius:50%;font-size:22px" onclick="toast('Decline demo')">✕</button>
+   </div>
+  </div>
+  <div class="card">
+   <label>Caller Name</label>
+   <input type="text" placeholder="Enter name" oninput="document.getElementById('callerName').innerText=this.value||'Unknown Caller'">
+   <label>Background Colour</label>
+   <input type="color" id="callBg" value="#243c65" onchange="callStyle()">
+  </div>
+  <p>Demo only. Does not modify real phone calls.</p>
+ </div>
+
+ <div class="panel" id="music">
+  <button class="close" onclick="closePanels()">✕</button>
+  <h2>🎵 Music Player</h2>
+  <div class="card" style="text-align:center">
+   <div style="font-size:75px">🎧</div>
+   <h3>My Music Player</h3>
+   <button onclick="musicStatus('Playing ▶️')">▶ Play</button>
+   <button onclick="musicStatus('Paused ⏸️')">⏸ Pause</button>
+   <p id="musicStatus">Ready</p>
+  </div>
+  <p>Visual demo only. No audio is played.</p>
+ </div>
+
+ <div class="panel" id="widgets">
   <button class="close" onclick="closePanels()">✕</button>
   <h2>📱 Widget Gallery</h2>
-  <div class="card"><h3>🕒 Clock Widget</h3><p>Live clock on home screen.</p></div>
-  <div class="card"><h3>🌤️ Weather Widget</h3><p>Sample weather display.</p></div>
-  <div class="card"><h3>🔋 Battery Widget</h3><p>Sample battery display.</p></div>
-  <div class="card"><h3>🎵 Music Widget</h3><p>Music player demo.</p></div>
+  <div class="card">🕒 Live Clock Widget</div>
+  <div class="card">🌤️ Weather Demo Widget</div>
+  <div class="card">🔋 Battery Demo Widget</div>
+  <div class="card">🎵 Music Demo Widget</div>
  </div>
 
- <div class="panel" id="store">
+ <div class="panel" id="themes">
   <button class="close" onclick="closePanels()">✕</button>
   <h2>🛍️ Theme Store</h2>
-  <p>Choose a free theme.</p>
   <div class="grid">
-   <div class="tile" onclick="wall('#092b59','#3684c9')"><span>🌊</span>Ocean</div>
-   <div class="tile" onclick="wall('#542d83','#b34c9a')"><span>💜</span>Purple</div>
-   <div class="tile" onclick="wall('#6b2348','#d45c75')"><span>🌹</span>Rose</div>
-   <div class="tile" onclick="wall('#124e42','#38a879')"><span>🌲</span>Forest</div>
+   <div class="tile" onclick="setTheme('#092b59','#3684c9')"><span>🌊</span>Ocean</div>
+   <div class="tile" onclick="setTheme('#542d83','#b34c9a')"><span>💜</span>Purple</div>
+   <div class="tile" onclick="setTheme('#6b2348','#d45c75')"><span>🌹</span>Rose</div>
+   <div class="tile" onclick="setTheme('#124e42','#38a879')"><span>🌲</span>Forest</div>
   </div>
  </div>
 
- <div class="lock" id="lock">
-  <p id="lockDate">Wednesday, December 9</p>
-  <div class="clock" id="lockClock">09:41</div>
-  <p>🔒 Locked</p>
-  <button onclick="unlockScreen()">Swipe to Unlock</button>
- </div>
 </div>
-
 <div class="toast" id="toastBox"></div>
 
 <script>
@@ -234,10 +225,7 @@ function updateClock(){
  const t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  document.getElementById('clock').innerText=t;
  document.getElementById('statusTime').innerText=t;
- document.getElementById('lockClock').innerText=t;
- const day=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
- document.getElementById('date').innerText=day;
- document.getElementById('lockDate').innerText=day;
+ document.getElementById('date').innerText=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
 }
 updateClock();setInterval(updateClock,1000);
 
@@ -251,26 +239,33 @@ function closePanels(){
 function toggleIsland(){
  const i=document.getElementById('island');
  i.classList.toggle('expanded');
- document.getElementById('islandText').innerHTML=
- i.classList.contains('expanded')
- ? '🎵 NOW PLAYING<br><br>Dynamic Island Active'
- : '● Dynamic Island';
+ document.getElementById('islandText').innerHTML=i.classList.contains('expanded')?'🎵 NOW PLAYING<br><br>Dynamic Island Active':'● Dynamic Island';
 }
-function wall(a,b){
- document.getElementById('phone').style.background=
- 'linear-gradient(145deg,'+a+','+b+')';
- closePanels();toast('Wallpaper applied!');
+function searchApps(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('#apps .app').forEach(a=>{
+  a.style.display=a.dataset.name.toLowerCase().includes(q)?'block':'none';
+ });
 }
-function customWallpaper(){
- const c=document.getElementById('customWall').value;
- wall(c,'#101827');
+function setTheme(a,b){
+ document.getElementById('phone').style.background='linear-gradient(145deg,'+a+','+b+')';
+ closePanels();toast('Theme applied');
 }
-function setMode(mode){
- const p=document.getElementById('phone');
- if(mode==='dark')p.style.background='linear-gradient(145deg,#050505,#242424)';
- if(mode==='blue')p.style.background='linear-gradient(145deg,#092b59,#3684c9)';
- if(mode==='purple')p.style.background='linear-gradient(145deg,#542d83,#b34c9a)';
- toast(mode+' mode applied');
+function customTheme(){
+ const c=document.getElementById('customColor').value;
+ setTheme(c,'#101827');
+}
+function saveTheme(){
+ const bg=document.getElementById('phone').style.background;
+ try{localStorage.setItem('savedLauncherTheme',bg);toast('Theme saved!')}
+ catch(e){toast('Saving not available')}
+}
+function loadTheme(){
+ try{
+  const bg=localStorage.getItem('savedLauncherTheme');
+  if(bg){document.getElementById('phone').style.background=bg;toast('Saved theme loaded')}
+  else toast('No saved theme yet');
+ }catch(e){toast('Storage unavailable')}
 }
 function toggleTile(el){
  el.style.background=el.dataset.active==='yes'?'#ffffff18':'#2878d9';
@@ -279,32 +274,30 @@ function toggleTile(el){
 function brightness(v){
  document.getElementById('phone').style.filter='brightness('+v/80+')';
 }
+function changeIcon(symbol){
+ document.querySelector('#apps .app-icon').innerText=symbol;
+ toast('Icon changed');
+ closePanels();
+}
+function renameFirstApp(){
+ const n=document.getElementById('nameInput').value.trim();
+ if(!n){toast('Enter an app name');return}
+ document.querySelector('#apps .app span').innerText=n;
+ toast('App name changed');
+ closePanels();
+}
 function callStyle(){
- document.getElementById('callPreview').style.background=
- document.getElementById('callBg').value;
- document.getElementById('callPreview').style.color=
- document.getElementById('callText').value;
+ document.getElementById('callPreview').style.background=document.getElementById('callBg').value;
 }
 function musicStatus(s){
  document.getElementById('musicStatus').innerText=s;
 }
-function changeIcon(symbol){
- document.querySelector('#apps .app-icon').innerText=symbol;
- toast('App icon changed');
-}
-function lockScreen(){
- closePanels();
- document.getElementById('lock').style.display='block';
-}
-function unlockScreen(){
- document.getElementById('lock').style.display='none';
-}
-let toastTimer;
-function toast(message){
+let timer;
+function toast(msg){
  const box=document.getElementById('toastBox');
- box.innerText=message;box.style.display='block';
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>box.style.display='none',1800);
+ box.innerText=msg;box.style.display='block';
+ clearTimeout(timer);
+ timer=setTimeout(()=>box.style.display='none',1800);
 }
 </script>
 </body>
