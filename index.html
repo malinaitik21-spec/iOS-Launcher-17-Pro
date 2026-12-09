@@ -1,67 +1,222 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iOS Launcher 17 Pro</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;height:100vh;color:white;
- font-family:Arial;
- background:linear-gradient(160deg,#17243d,#090b18,#26334b);
+ margin:0;
+ height:100vh;
  overflow:hidden;
+ color:white;
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 20% 20%,#496b91,transparent 45%),
+ radial-gradient(ellipse at 85% 75%,#684b83,transparent 45%),
+ linear-gradient(145deg,#111c36,#080b16);
 }
-.status{display:flex;justify-content:space-between;padding:18px 25px}
+.status{
+ display:flex;justify-content:space-between;
+ padding:15px 23px;font-size:14px;
+}
 .island{
- margin:5px auto;background:#000;border-radius:40px;
- width:125px;height:38px;transition:.3s;
- cursor:pointer;
+ width:125px;height:38px;background:#000;
+ border:1px solid #252525;border-radius:30px;
+ margin:5px auto;display:flex;
+ align-items:center;justify-content:center;
+ cursor:pointer;transition:.35s;
+ box-shadow:0 4px 18px #0008;
 }
-.island.open{width:90%;height:130px;padding:18px}
-.clock{text-align:center;margin-top:65px;font-size:65px}
-.date{text-align:center;font-size:18px}
+.island.open{
+ width:90%;height:145px;
+ border-radius:28px;
+ padding:18px;justify-content:space-between;
+}
+.island-content{display:none;width:100%}
+.island.open .island-content{
+ display:flex;align-items:center;
+ justify-content:space-between;
+}
+.dot{
+ width:9px;height:9px;border-radius:50%;
+ background:#40d9ff;
+}
+.clock{
+ text-align:center;margin-top:48px;
+ font-size:68px;font-weight:300;
+ letter-spacing:-3px;
+}
+.date{text-align:center;font-size:16px;color:#ddd}
 .apps{
- position:absolute;bottom:125px;width:100%;
+ position:absolute;bottom:145px;
+ width:100%;padding:20px 25px;
  display:grid;grid-template-columns:repeat(4,1fr);
- gap:25px 12px;padding:20px;text-align:center;
+ gap:27px 10px;
 }
-.app{font-size:38px}
-.app small{display:block;font-size:12px;margin-top:7px}
+.app{text-align:center;cursor:pointer}
+.icon{
+ width:58px;height:58px;border-radius:17px;
+ margin:auto;display:flex;align-items:center;
+ justify-content:center;font-size:30px;
+ background:#ffffff24;
+ border:1px solid #ffffff25;
+ backdrop-filter:blur(15px);
+ box-shadow:0 5px 15px #0003;
+}
+.app small{display:block;margin-top:8px;font-size:12px}
 .dock{
- position:absolute;bottom:20px;left:5%;width:90%;
- background:#ffffff30;backdrop-filter:blur(20px);
- border-radius:30px;padding:15px;
- display:flex;justify-content:space-around;
- font-size:35px;
+ position:absolute;bottom:22px;left:5%;
+ width:90%;height:78px;
+ border-radius:27px;
+ background:#ffffff25;
+ border:1px solid #ffffff30;
+ backdrop-filter:blur(25px);
+ display:flex;align-items:center;
+ justify-content:space-evenly;font-size:30px;
 }
+.panel{
+ display:none;position:absolute;
+ inset:0;background:#0009;
+ backdrop-filter:blur(12px);
+ align-items:center;justify-content:center;
+}
+.panel.show{display:flex}
+.settings{
+ width:88%;padding:25px;
+ border-radius:28px;
+ background:#20283beF;
+ border:1px solid #ffffff35;
+}
+.settings h2{margin-top:0}
+button{
+ padding:12px 17px;border:0;
+ border-radius:15px;background:#448aff;
+ color:white;font-weight:bold;
+ margin:5px;cursor:pointer;
+}
+input{margin:12px 0;width:100%}
+.close{float:right;background:#555}
 </style>
 </head>
+
 <body>
-<div class="status"><span>6:57</span><span>5G ▰</span></div>
-<div class="island" onclick="this.classList.toggle('open')"></div>
-<div class="clock" id="clock">09:41</div>
-<div class="date">Wednesday • December</div>
-<div class="apps">
-<div class="app">📞<small>Phone</small></div>
-<div class="app">💬<small>Messages</small></div>
-<div class="app">📷<small>Camera</small></div>
-<div class="app">🖼️<small>Photos</small></div>
-<div class="app">🎵<small>Music</small></div>
-<div class="app">⚙️<small>Settings</small></div>
-<div class="app">🌤️<small>Weather</small></div>
-<div class="app">🗓️<small>Calendar</small></div>
+
+<div class="status">
+ <span id="statusTime">9:41</span>
+ <span>● 5G ▰</span>
 </div>
-<div class="dock">📞　🌐　📷　🎵</div>
+
+<div class="island" id="island" onclick="toggleIsland()">
+ <div class="dot"></div>
+ <div class="island-content">
+  <div>
+   <b>Dynamic Island</b>
+   <p style="font-size:12px;margin:8px 0">Welcome to iOS 17 Pro</p>
+  </div>
+  <span style="font-size:28px">🎵</span>
+ </div>
+</div>
+
+<div class="clock" id="clock">09:41</div>
+<div class="date" id="date">Wednesday, December 9</div>
+
+<div class="apps">
+ <div class="app" onclick="alert('Phone App')">
+  <div class="icon">📞</div><small>Phone</small>
+ </div>
+ <div class="app" onclick="alert('Messages App')">
+  <div class="icon">💬</div><small>Messages</small>
+ </div>
+ <div class="app" onclick="alert('Camera App')">
+  <div class="icon">📷</div><small>Camera</small>
+ </div>
+ <div class="app" onclick="alert('Photos App')">
+  <div class="icon">🌄</div><small>Photos</small>
+ </div>
+ <div class="app" onclick="alert('Music App')">
+  <div class="icon">🎵</div><small>Music</small>
+ </div>
+ <div class="app" onclick="openSettings()">
+  <div class="icon">⚙️</div><small>Settings</small>
+ </div>
+ <div class="app" onclick="alert('Weather Demo')">
+  <div class="icon">🌤️</div><small>Weather</small>
+ </div>
+ <div class="app" onclick="alert('Calendar Demo')">
+  <div class="icon">📅</div><small>Calendar</small>
+ </div>
+</div>
+
+<div class="dock">
+ <span>📞</span><span>🌐</span>
+ <span>💬</span><span>📷</span>
+</div>
+
+<div class="panel" id="panel">
+ <div class="settings">
+  <button class="close" onclick="closeSettings()">✕</button>
+  <h2>⚙️ Customize Launcher</h2>
+  <p>Dynamic Island Size</p>
+  <input type="range" min="100" max="190" value="125"
+   oninput="changeIsland(this.value)">
+  <p>Island Colour</p>
+  <input type="color" value="#40d9ff"
+   oninput="changeColor(this.value)">
+  <p>Wallpaper Colour</p>
+  <button onclick="changeWallpaper(1)">Blue</button>
+  <button onclick="changeWallpaper(2)">Purple</button>
+  <button onclick="changeWallpaper(3)">Green</button>
+  <p style="font-size:12px;color:#aaa">
+   Customize your launcher experience.
+  </p>
+ </div>
+</div>
+
 <script>
 function updateClock(){
  const d=new Date();
- document.getElementById("clock").textContent=
- d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ let t=d.toLocaleTimeString([],{
+  hour:'2-digit',minute:'2-digit'
+ });
+ document.getElementById('clock').textContent=t;
+ document.getElementById('statusTime').textContent=t;
+ document.getElementById('date').textContent=
+ d.toLocaleDateString('en-US',{
+  weekday:'long',month:'long',day:'numeric'
+ });
 }
 updateClock();
 setInterval(updateClock,1000);
+
+function toggleIsland(){
+ document.getElementById('island')
+ .classList.toggle('open');
+}
+
+function openSettings(){
+ document.getElementById('panel').classList.add('show');
+}
+function closeSettings(){
+ document.getElementById('panel').classList.remove('show');
+}
+function changeIsland(v){
+ document.getElementById('island').style.width=v+'px';
+}
+function changeColor(c){
+ document.querySelector('.dot').style.background=c;
+}
+function changeWallpaper(n){
+ const backgrounds={
+  1:'linear-gradient(145deg,#102b55,#080b16)',
+  2:'linear-gradient(145deg,#532d79,#111126)',
+  3:'linear-gradient(145deg,#164e42,#071b22)'
+ };
+ document.body.style.background=backgrounds[n];
+}
 </script>
 </body>
 </html>
-
